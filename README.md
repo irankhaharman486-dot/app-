@@ -1,2 +1,2 @@
 # app-
-اپلیکیشن کارشناس قیمت‌گذاری پروژه که در کمتر از یک دقیقه هزینه واقعی پروژه را محاسبه می‌کند 
+The pricing expert application is a tool that calculates the cost of a project in less than a minute. 
