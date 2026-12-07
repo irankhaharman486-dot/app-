@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محاسبه قیمت پروژه</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <h2>💰_agent_price</h2>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/">صفحه اصلی</a></li>
+      <li><a href="/estimate">محاسبه قیمت</a></li>
+      <li><a href="/support">حمایت</a></li>
+    </ul>
+  </nav>
+
+  <main class="estimate-page">
+    <div class="container">
+      <h2>محاسبه قیمت پروژه</h2>
+      <p class="subtitle">مشخصات پروژه خود را وارد کنید و قیمت профессионаل دریافت کنید</p>
+      
+      <form action="/api/calculate" method="POST" class="estimate-form">
+        <div class="form-group">
+          <label for="projectTitle">عنوان پروژه</label>
+          <input type="text" id="projectTitle" name="projectTitle" required>
+        </div>
+
+        <div class="form-group">
+          <label for="category">دسته‌بندی پروژه</label>
+          <select id="category" name="category">
+            <option value="وب‌سایت">وب‌سایت</option>
+            <option value="اپلیکیشن موبایل">اپلیکیشن موبایل</option>
+            <option value="سیستم داخلی">سیستم داخلی</option>
+            <option other>فرمت tùy دیگری</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group half">
+            <label for="durationHours">مدت زمان estimées ( ساعت )</label>
+            <input type="number" id="durationHours" name="durationHours" min="1" required>
+          </div>
+          <div class="form-group half">
+            <label for="teamSize">تعداد اعضای تیم</label>
+            <input type="number" id="teamSize" name="teamSize" min="1" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group half">
+            <label for="hourlyRate">میزان نرخ ساعتی (ریالی)</label>
+            <input type="number" id="hourlyRate" name="hourlyRate" min="0" required>
+          </div>
+          <div class="form-group half">
+            <label for="infrastructureCost">هزینه زیرساخت (ریالی)</label>
+            <input type="number" id="infrastructureCost" name="infrastructureCost" min="0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cloudServicesCost">هزینه سرویس‌های ابری (ریالی)</label>
+          <input type="number" id="cloudServicesCost" name="cloudServicesCost" min="0">
+        </div>
+
+        <div class="form-group">
+          <label for="profitMargin">سود موردنظر (%)</label>
+          <input type="number" id="profitMargin" name="profitMargin" min="0" max="100" value="20" step="5">
+          <small>متراوح پیش‌فرض: ۲۰%</small>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          محاسبه قیمت
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <footer style="margin-top: 50px; padding: 30px; text-align: center; color: #666;">
+    <p>_agent_price Project • Quick Pricing Consultant</p>
+  </footer>
+</body>
+</html>
